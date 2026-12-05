@@ -1,4 +1,4 @@
-namespace MiniSupermarket.WinForms
+﻿namespace MiniSupermarket.WinForms
 {
     internal static class Program
     {
@@ -11,7 +11,9 @@ namespace MiniSupermarket.WinForms
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+
+            // Form khởi chạy đầu tiên là FormLogin thay vì Form1
+            Application.Run(new FormLogin());
         }
     }
 }
