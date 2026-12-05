@@ -1,149 +1,139 @@
-# Mini SuperMarket – Thực hành Buổi 1
+# 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
 
-**Môn học:** Lập trình Ứng dụng .NET Core – Cao đẳng Công Thương TPHCM
-**Sinh viên:** Huỳnh Hữu Nghĩa
-**Công nghệ:** ASP.NET Core Web API (.NET 8) + Windows Forms (.NET 8) + HttpClient
+> **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)
+> **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD)
+> **Bài thực hành:** Buổi 2 – Bảo mật & Phân quyền JWT cho Web API (Backend & WinForms Client)
 
 ---
 
-## 1. Giới thiệu
+## 🏗️ 1. Mô hình Kiến trúc Hệ thống (Client - Server)
 
-Đây là bài thực hành xây dựng hệ thống quản lý siêu thị mini theo mô hình **Client – Server**:
+Dự án được tổ chức theo mô hình phân tầng chuẩn mực gồm 2 project độc lập trong cùng một Solution:
 
-- **Backend (Web API):** xử lý nghiệp vụ, cung cấp dữ liệu dạng JSON qua các endpoint REST.
-- **Frontend (WinForms):** giao diện người dùng, gọi API bằng `HttpClient` để hiển thị và chỉnh sửa dữ liệu.
+* **`Mini-SuperMarket-huynhhuunghia` (Backend):** Dự án ASP.NET Core Web API (.NET 8.0) chịu trách nhiệm quản lý dữ liệu, xử lý nghiệp vụ và cung cấp các RESTful API chuẩn hóa (GET, POST, PUT, DELETE, Search). **Từ Buổi 2:** API được bảo vệ bằng **JWT Bearer**, cấp token qua `AuthController` và phân quyền theo vai trò **Admin / Cashier**.
+* **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (.NET 8.0) đóng vai trò giao diện quản lý tại quầy, sử dụng `HttpClient` và `System.Net.Http.Json` để giao tiếp với Web API và hiển thị dữ liệu trực quan lên `DataGridView`. **Từ Buổi 2:** có màn hình đăng nhập `FormLogin`, lưu phiên làm việc bằng `SessionManager` và đính kèm **Bearer Token** trong mọi yêu cầu gọi API.
 
-Dữ liệu được lưu tạm trong bộ nhớ (**In-Memory List**), chưa dùng cơ sở dữ liệu. Khi tắt API, dữ liệu thêm/sửa/xóa sẽ mất và trở về dữ liệu mẫu ban đầu.
+---
 
-## 2. Chức năng
+## 🛠️ 2. Công nghệ & Công cụ Sử dụng
 
-| Phân hệ | Chức năng |
-|---|---|
-| **Nhóm hàng (Category)** | Xem danh sách, thêm, sửa, xóa, tìm kiếm theo tên |
-| **Khách hàng (Customer)** | Xem danh sách, thêm, sửa, xóa, tìm kiếm theo tên hoặc số điện thoại |
+* **Ngôn ngữ lập trình:** C# (.NET 8.0)
+* **Backend:** ASP.NET Core Web API, Controllers, In-Memory Data, LINQ
+* **Bảo mật (Buổi 2):** JWT (JSON Web Token) – thuật toán HS256, `Microsoft.AspNetCore.Authentication.JwtBearer`, `System.IdentityModel.Tokens.Jwt`, `[Authorize]` và `[Authorize(Roles = "...")]`, Data Annotations
+* **Frontend:** Windows Forms App (.NET 8.0), `System.Net.Http.Json`
+* **Kiểm thử API:** Swagger UI (`Swashbuckle.AspNetCore`) có nút **Authorize** để dán token
+* **Môi trường phát triển:** Visual Studio 2022 / 2026
 
-Điểm nổi bật:
-- Kiểm tra **trùng số điện thoại** khi thêm khách hàng (API trả mã `409 Conflict`).
-- Kiểm tra dữ liệu bắt buộc (tên nhóm hàng, tên khách hàng, số điện thoại) – trả mã `400 Bad Request`.
-- Kiểm thử API trực tiếp bằng **Swagger UI**.
-- Màn hình chính có 2 nút để mở từng phân hệ.
+> ⚠️ Khi cài gói NuGet cho project API, phải chọn **phiên bản 8.x** (bản 10.x chỉ tương thích .NET 10).
 
-## 3. Cấu trúc Solution
+---
 
-```
-Mini-SuperMarket-huynhhuunghia (Solution)
+## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
+
+```text
+Mini-SuperMarket-huynhhuunghia/
 │
-├── Mini-SuperMarket-huynhhuunghia      ← Project Web API
+├── Mini-SuperMarket-huynhhuunghia/     # Dự án Backend Web API
 │   ├── Models/
-│   │   ├── Category.cs
-│   │   └── Customer.cs
+│   │   ├── Category.cs                 # Thực thể Nhóm hàng hóa
+│   │   └── Customer.cs                 # Thực thể Khách hàng thân thiết (có Data Annotations)
 │   ├── Controllers/
-│   │   ├── CategoriesController.cs
-│   │   └── CustomersController.cs
-│   └── Program.cs
+│   │   ├── AuthController.cs           # [Buổi 2] Đăng nhập & cấp JWT Token
+│   │   ├── CategoriesController.cs     # API CRUD & Tìm kiếm Nhóm hàng ([Authorize])
+│   │   └── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT (phân quyền Admin/Cashier)
+│   └── Program.cs                      # Cấu hình JwtBearer, Swagger UI (nút Authorize), thứ tự Middleware
 │
-└── MiniSupermarket.WinForms            ← Project giao diện
-    ├── Form1.cs                        (màn hình chính)
-    ├── FormCategoryManagement.cs       (quản lý nhóm hàng)
-    ├── FormCustomerManagement.cs       (quản lý khách hàng)
-    └── Program.cs
+├── MiniSupermarket.WinForms/           # Dự án Frontend Windows Forms
+│   ├── FormLogin.cs                    # [Buổi 2] Giao diện Đăng nhập (form khởi chạy)
+│   ├── SessionManager.cs               # [Buổi 2] SessionManager (lưu Token & Role) + ApiClientService
+│   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search, gọi API có Token)
+│   ├── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search, khóa nút Xóa với Cashier)
+│   └── Program.cs                      # Application.Run(new FormLogin())
+│
+└── README.md                           # Tài liệu mô tả dự án
 ```
 
-## 4. Các endpoint của API
+### 🔐 Các chức năng bảo mật JWT (Buổi 2)
 
-### Categories – `/api/categories`
+| Thành phần | Mô tả |
+|---|---|
+| **`AuthController`** | Endpoint `POST /api/auth/login`: kiểm tra tài khoản, sinh JWT (Claims: Name, Role; hết hạn sau 2 giờ). Sai thông tin → `401 Unauthorized`. |
+| **Cấu hình `Program.cs`** | `AddAuthentication` + `AddJwtBearer`; gọi `UseAuthentication()` **trước** `UseAuthorization()`; cấu hình Swagger có nút **Authorize**. |
+| **`[Authorize]`** | Gắn trên `CategoriesController`: bắt buộc có token hợp lệ. Thêm 2 endpoint kiểm tra quyền: `admin-dashboard` (Admin) và `staff-pos` (Admin, Cashier). |
+| **Phân quyền Customers** | `[Authorize(Roles = "Admin,Cashier")]` trên `CustomersController`; riêng `Delete` chỉ cho `Admin`. |
+| **Data Annotations** | `Customer.cs` dùng `[Required]`, `[StringLength]`, `[RegularExpression]`, `[Range]` → dữ liệu sai bị API trả `400 Bad Request`. |
+| **`FormLogin`** | Nhập tài khoản và mật khẩu, gọi API đăng nhập, lưu phiên và mở form quản lý. |
+| **`SessionManager`** | Lớp tĩnh lưu `JwtToken` và `CurrentRole` dùng chung toàn ứng dụng. |
+| **`GetAuthenticatedClient()`** | Tạo `HttpClient` gắn header `Authorization: Bearer <token>` trong các form quản lý. |
+| **Phân quyền giao diện** | Tài khoản **Cashier** bị khóa nút **Xóa** trên form Khách hàng; tiêu đề form hiển thị quyền hiện tại. |
 
-| Phương thức | Đường dẫn | Mô tả |
+**Tài khoản mẫu (dùng để kiểm thử):**
+
+| Tài khoản | Mật khẩu | Vai trò |
 |---|---|---|
-| GET | `/api/categories` | Lấy toàn bộ nhóm hàng |
-| GET | `/api/categories/{id}` | Lấy một nhóm hàng theo ID |
-| GET | `/api/categories/search?keyword=` | Tìm theo tên |
-| POST | `/api/categories` | Thêm mới |
-| PUT | `/api/categories/{id}` | Cập nhật |
-| DELETE | `/api/categories/{id}` | Xóa |
+| `admin` | `123456` | Admin |
+| `cashier` | `123456` | Cashier |
 
-### Customers – `/api/customers`
+**Bảng phân quyền:**
 
-| Phương thức | Đường dẫn | Mô tả |
-|---|---|---|
-| GET | `/api/customers` | Lấy toàn bộ khách hàng |
-| GET | `/api/customers/{id}` | Lấy một khách hàng theo ID |
-| GET | `/api/customers/search?keyword=` | Tìm theo tên hoặc số điện thoại |
-| POST | `/api/customers` | Thêm mới (trùng SĐT → `409`) |
-| PUT | `/api/customers/{id}` | Cập nhật |
-| DELETE | `/api/customers/{id}` | Xóa |
+| Chức năng | Chưa đăng nhập | Cashier | Admin |
+|---|---|---|---|
+| Xem / Tìm kiếm / Thêm / Sửa Nhóm hàng | ❌ 401 | ✅ | ✅ |
+| `GET /api/categories/staff-pos` | ❌ 401 | ✅ 200 | ✅ 200 |
+| `GET /api/categories/admin-dashboard` | ❌ 401 | ❌ 403 | ✅ 200 |
+| Xem / Tìm kiếm / Thêm / Sửa Khách hàng | ❌ 401 | ✅ | ✅ |
+| Xóa Khách hàng | ❌ 401 | ❌ 403 | ✅ 204 |
 
-### Mã trạng thái HTTP sử dụng
+---
+
+## 🚀 4. Hướng dẫn Chạy và Kiểm thử Dự án
+
+### Cách chạy đồng thời cả 2 Project trên Visual Studio
+
+1. Mở tệp `.sln` bằng Visual Studio.
+2. Nhấp chuột phải vào tên Solution (trên cùng) → chọn **Properties** (hoặc **Configure Startup Projects...**).
+3. Chọn mục **Startup Project** → tích chọn **Multiple startup projects**.
+4. Thiết lập cột **Action** cho cả 2 project thành **Start** (API đặt phía trên để chạy trước):
+   * `Mini-SuperMarket-huynhhuunghia` (API) → **Start**
+   * `MiniSupermarket.WinForms` → **Start**
+5. Nhấn **Apply** → **OK**, sau đó nhấn **F5** để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms (màn hình **Đăng nhập** xuất hiện đầu tiên).
+
+> **Lưu ý:** Đảm bảo số cổng (Port) trong `BaseAddress` (ví dụ: `https://localhost:7066/api/`) tại `SessionManager.cs`, `FormCategoryManagement.cs` và `FormCustomerManagement.cs` trùng khớp với cổng HTTPS đang chạy của API (xem trên thanh địa chỉ Swagger).
+
+### Kiểm thử bảo mật trên Swagger UI
+
+1. **Chưa đăng nhập:** `GET /api/categories` → **401 Unauthorized**.
+2. Gọi `POST /api/auth/login` với `cashier` / `123456` → copy chuỗi trong trường `token` (không lấy dấu ngoặc kép).
+3. Bấm nút **Authorize** (hình ổ khóa) → dán token → **Authorize** → **Close**.
+4. `GET /api/categories/staff-pos` → **200 OK**.
+5. `GET /api/categories/admin-dashboard` → **403 Forbidden** (Cashier không đủ quyền Admin).
+6. Đăng nhập lại bằng `admin` / `123456`, dán token mới → `GET /api/categories/admin-dashboard` → **200 OK**.
+7. **Kiểm thử Data Annotations:** `POST /api/customers` với số điện thoại `12345` hoặc `rewardPoints = -10` → **400 Bad Request** kèm thông báo lỗi chi tiết.
+8. **Kiểm thử phân quyền Xóa:** `DELETE /api/customers/1` bằng token Cashier → **403**; bằng token Admin → **204**.
+
+### Kiểm thử trên WinForms
+
+1. Mở ứng dụng → hiện form **Đăng nhập**; nhập sai thông tin → báo "Sai tài khoản hoặc mật khẩu!".
+2. Đăng nhập `cashier` / `123456` → tải được danh sách, thêm / sửa / tìm kiếm được, nút **Xóa bị khóa** trên form Khách hàng.
+3. Đăng nhập `admin` / `123456` → có đầy đủ quyền thêm, sửa, xóa, tìm kiếm.
+
+### Các mã trạng thái HTTP sử dụng
 
 | Mã | Ý nghĩa |
 |---|---|
-| `200 OK` | Lấy dữ liệu thành công |
+| `200 OK` | Lấy dữ liệu / đăng nhập thành công |
 | `201 Created` | Thêm mới thành công |
 | `204 No Content` | Sửa / xóa thành công |
-| `400 Bad Request` | Dữ liệu gửi lên không hợp lệ |
+| `400 Bad Request` | Dữ liệu không hợp lệ (Data Annotations) |
+| `401 Unauthorized` | Chưa đăng nhập hoặc token không hợp lệ / hết hạn |
+| `403 Forbidden` | Đã đăng nhập nhưng không đủ quyền |
 | `404 Not Found` | Không tìm thấy bản ghi |
 | `409 Conflict` | Trùng số điện thoại |
 
-## 5. Yêu cầu môi trường
+---
 
-- Windows 10/11
-- Visual Studio 2022 (có workload *ASP.NET and web development* và *.NET desktop development*)
-- .NET 8 SDK
+## 👨‍💻 5. Tác giả
 
-## 6. Hướng dẫn chạy chương trình
-
-1. Mở file `.sln` bằng Visual Studio 2022.
-2. Chuột phải vào **Solution** → **Configure Startup Projects...** → chọn **Multiple startup projects**.
-3. Đặt cả hai project là **Start**, trong đó **API nằm trên** (chạy trước), rồi nhấn **OK**.
-4. Nhấn **F5**. Trình duyệt mở Swagger UI và cửa sổ WinForms xuất hiện.
-5. Ở màn hình chính, chọn **Quản lý Nhóm hàng** hoặc **Quản lý Khách hàng**.
-
-### Lưu ý về địa chỉ (port) của API
-
-Code WinForms gọi API qua `BaseAddress`:
-
-```csharp
-BaseAddress = new Uri("http://localhost:5216/api/")
-```
-
-Port `5216` phải **trùng với port của API**. Cách kiểm tra: xem thanh địa chỉ khi Swagger mở (ví dụ `http://localhost:5216/swagger`), hoặc mở `Properties/launchSettings.json` của project API và xem mục `applicationUrl`. Nếu port khác, hãy sửa lại `BaseAddress` trong cả `FormCategoryManagement.cs` và `FormCustomerManagement.cs`.
-
-## 7. Kiểm thử
-
-### Trên Swagger UI
-1. Chạy API, mở `/swagger`.
-2. Chọn từng endpoint → **Try it out** → **Execute** → kiểm tra kết quả.
-3. Thử `POST /api/customers` với số điện thoại đã tồn tại (ví dụ `0901122334`) → kết quả mong đợi: `409 Conflict`.
-
-### Trên WinForms
-1. Mở form Khách hàng → bảng hiển thị 5 khách hàng mẫu.
-2. **Thêm** một khách hàng mới → bảng có thêm dòng.
-3. Chọn một dòng → **Cập nhật** → giá trị thay đổi.
-4. Chọn một dòng → **Xóa** → dòng biến mất.
-5. Nhập tên hoặc số điện thoại vào ô tìm kiếm → **Tìm kiếm** → bảng lọc đúng kết quả.
-6. Thêm khách hàng trùng số điện thoại → hiện thông báo thất bại.
-
-## 8. Hình ảnh minh họa
-
-> Chèn ảnh chụp màn hình vào thư mục `images/` rồi bỏ dấu chú thích bên dưới.
-
-<!--
-![Swagger UI](images/swagger.png)
-![Màn hình chính](images/main-menu.png)
-![Quản lý nhóm hàng](images/category.png)
-![Quản lý khách hàng](images/customer.png)
--->
-
-## 9. Kiến thức đạt được
-
-- Tạo Web API với ASP.NET Core, xây dựng Controller CRUD và tìm kiếm bằng Query String (`[FromQuery]`) kết hợp LINQ.
-- Kiểm thử API bằng Swagger UI.
-- Sử dụng `HttpClient` và gói `System.Net.Http.Json` (`GetFromJsonAsync`, `PostAsJsonAsync`, `PutAsJsonAsync`, `DeleteAsync`) để giao tiếp với API.
-- Xử lý bất đồng bộ (`async/await`) trên giao diện Windows Forms.
-- Hiểu mô hình ứng dụng phân tầng Client – Server.
-
-## 10. Hướng phát triển
-
-- Kết nối cơ sở dữ liệu SQL Server với Entity Framework Core.
-- Bổ sung xác thực và phân quyền bằng JWT.
-- Mở rộng thêm các phân hệ: Sản phẩm, Đơn hàng, Tồn kho.
+* **Họ tên sinh viên:** Huỳnh Hữu Nghĩa
+* **Mã sinh viên:** 2124110154
+* **Lớp học phần:** CCQ2411E
