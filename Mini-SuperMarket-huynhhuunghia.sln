@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37411.7
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mini-SuperMarket-huynhhuunghia", "Mini-SuperMarket-hotensinhvien\Mini-SuperMarket-huynhhuunghia.csproj", "{EA3019ED-C935-4D53-9E5A-19C79CDDF086}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mini-SuperMarket-API", "Mini-SuperMarket-hotensinhvien\Mini-SuperMarket-API.csproj", "{EA3019ED-C935-4D53-9E5A-19C79CDDF086}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniSupermarket.WinForms", "MiniSupermarket.WinForms\MiniSupermarket.WinForms.csproj", "{EC42844D-D5EE-4EE7-9540-EED9ED35FEC8}"
 EndProject
