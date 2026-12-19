@@ -1,4 +1,7 @@
-﻿namespace MiniSupermarket.WinForms
+﻿using System;
+using System.Windows.Forms;
+
+namespace MiniSupermarket.WinForms
 {
     public partial class FormLogin : Form
     {
@@ -28,14 +31,11 @@
 
                 if (success)
                 {
-                    MessageBox.Show($"Đăng nhập thành công với quyền: {SessionManager.CurrentRole}", "Thông báo",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    // Mở Form quản lý chính và ẩn Form đăng nhập đi
-                    FormCategoryManagement mainForm = new FormCategoryManagement();
+                    // [SỬA] Mở FormMainShell (khung Sidebar) thay vì mở thẳng FormCategoryManagement
                     this.Hide();
-                    mainForm.ShowDialog();
-                    this.Close(); // Đóng hẳn ứng dụng khi form chính tắt
+                    FormMainShell shell = new FormMainShell();
+                    shell.ShowDialog();
+                    this.Close(); // Đóng hẳn ứng dụng khi Shell đóng (đăng xuất thoát luôn hoặc được Shell tự mở lại FormLogin)
                 }
                 else
                 {

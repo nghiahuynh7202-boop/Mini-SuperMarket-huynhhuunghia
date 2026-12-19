@@ -1057,135 +1057,135 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                             UserId = 1,
                             FullName = "Nguyễn Quản Trị",
                             IsActive = true,
-                            PasswordHash = "$2b$11$Bz8.jgP56ftoIdjVYW6RB.Uc3C5q6.ZV0tOE2VpSjs1M3KAlDI1uG",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Admin",
-                            Username = "admin"
+                            Username = "admin01"
                         },
                         new
                         {
                             UserId = 2,
-                            FullName = "Trần Cửa Hàng Trưởng",
+                            FullName = "Trần Giám Đốc",
                             IsActive = true,
-                            PasswordHash = "$2b$11$Bz8.jgP56ftoIdjVYW6RB.Uc3C5q6.ZV0tOE2VpSjs1M3KAlDI1uG",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Admin",
-                            Username = "manager01"
+                            Username = "admin02"
                         },
                         new
                         {
                             UserId = 3,
-                            FullName = "Lê Thu Ngân 1",
+                            FullName = "Lê Thu Ngân",
                             IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Cashier",
                             Username = "cashier01"
                         },
                         new
                         {
                             UserId = 4,
-                            FullName = "Phạm Thu Ngân 2",
+                            FullName = "Phạm Bán Hàng",
                             IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Cashier",
                             Username = "cashier02"
                         },
                         new
                         {
                             UserId = 5,
-                            FullName = "Hoàng Thu Ngân 3",
+                            FullName = "Hoàng Thu Ngân",
                             IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Cashier",
                             Username = "cashier03"
                         },
                         new
                         {
                             UserId = 6,
-                            FullName = "Vũ Thu Ngân 4",
+                            FullName = "Vũ Thị Quầy",
                             IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Cashier",
                             Username = "cashier04"
                         },
                         new
                         {
                             UserId = 7,
-                            FullName = "Đỗ Thu Ngân 5",
+                            FullName = "Đỗ Bán Lẻ",
                             IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Cashier",
                             Username = "cashier05"
                         },
                         new
                         {
                             UserId = 8,
-                            FullName = "Ngô Thu Ngân 6",
+                            FullName = "Ngô Quản Kho",
                             IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
+                            Role = "Warehouse",
+                            Username = "ware01"
+                        },
+                        new
+                        {
+                            UserId = 9,
+                            FullName = "Bùi Kiểm Kê",
+                            IsActive = true,
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
+                            Role = "Warehouse",
+                            Username = "ware02"
+                        },
+                        new
+                        {
+                            UserId = 10,
+                            FullName = "Dương Thủ Kho",
+                            IsActive = true,
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
+                            Role = "Warehouse",
+                            Username = "ware03"
+                        },
+                        new
+                        {
+                            UserId = 11,
+                            FullName = "Lý Nhập Hàng",
+                            IsActive = true,
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
+                            Role = "Warehouse",
+                            Username = "ware04"
+                        },
+                        new
+                        {
+                            UserId = 12,
+                            FullName = "Đặng Hỗ Trợ",
+                            IsActive = true,
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
+                            Role = "Admin",
+                            Username = "admin_backup"
+                        },
+                        new
+                        {
+                            UserId = 13,
+                            FullName = "Hồ Ca Chiều",
+                            IsActive = true,
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
                             Role = "Cashier",
                             Username = "cashier06"
                         },
                         new
                         {
-                            UserId = 9,
-                            FullName = "Bùi Thu Ngân 7",
-                            IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
-                            Role = "Cashier",
-                            Username = "cashier07"
-                        },
-                        new
-                        {
-                            UserId = 10,
-                            FullName = "Đặng Thủ Kho 1",
-                            IsActive = true,
-                            PasswordHash = "$2b$11$RTEaUp0.ISm.UGuDQ7hP1Oo6T8Q2cRvRtvqy/y5FHCXHbbcJJeizq",
-                            Role = "Warehouse",
-                            Username = "warehouse01"
-                        },
-                        new
-                        {
-                            UserId = 11,
-                            FullName = "Trương Thủ Kho 2",
-                            IsActive = true,
-                            PasswordHash = "$2b$11$RTEaUp0.ISm.UGuDQ7hP1Oo6T8Q2cRvRtvqy/y5FHCXHbbcJJeizq",
-                            Role = "Warehouse",
-                            Username = "warehouse02"
-                        },
-                        new
-                        {
-                            UserId = 12,
-                            FullName = "Lý Kiểm Kê",
-                            IsActive = true,
-                            PasswordHash = "$2b$11$RTEaUp0.ISm.UGuDQ7hP1Oo6T8Q2cRvRtvqy/y5FHCXHbbcJJeizq",
-                            Role = "Warehouse",
-                            Username = "warehouse03"
-                        },
-                        new
-                        {
-                            UserId = 13,
-                            FullName = "Mai Thu Ngân 8",
-                            IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
-                            Role = "Cashier",
-                            Username = "cashier08"
-                        },
-                        new
-                        {
                             UserId = 14,
-                            FullName = "Dương Thu Ngân 9",
+                            FullName = "Trương Vận Chuyển",
                             IsActive = true,
-                            PasswordHash = "$2b$11$g1vFYOuHHTLsko5WK2n2tOLlJUfjbPmqSFP6PWmgcgn7KcQpt06.G",
-                            Role = "Cashier",
-                            Username = "cashier09"
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
+                            Role = "Warehouse",
+                            Username = "ware05"
                         },
                         new
                         {
                             UserId = 15,
-                            FullName = "Hồ Nhân Viên Nghỉ Việc",
-                            IsActive = false,
-                            PasswordHash = "$2b$11$YsQKOAPo7PpzGnGCfPfhAuJofX1NHeABv28rzpgPl7evVYKAn0yIK",
-                            Role = "Cashier",
-                            Username = "staff_lock"
+                            FullName = "Mai Giám Sát",
+                            IsActive = true,
+                            PasswordHash = "$2b$11$wJb69wJzxA/YzQV0xIkGWucXJcOhmawPW91gXQY9/5PlYl.qkaVda",
+                            Role = "Admin",
+                            Username = "supervisor"
                         });
                 });
 

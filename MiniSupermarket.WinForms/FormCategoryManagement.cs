@@ -12,7 +12,7 @@ namespace MiniSupermarket.WinForms
         public FormCategoryManagement()
         {
             InitializeComponent();
-            AddNavigationButton();
+            //AddNavigationButton();
         }
 
         // Tạo nút chuyển sang trang Quản lý Khách hàng (đặt ngay dưới nút Xóa, góc dưới bên phải)

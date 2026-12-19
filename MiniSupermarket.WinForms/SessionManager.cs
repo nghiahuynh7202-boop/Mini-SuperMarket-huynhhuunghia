@@ -9,8 +9,8 @@ namespace MiniSupermarket.WinForms
     {
         // Lưu trữ JWT Token nhận từ Server sau khi đăng nhập thành công
         public static string JwtToken { get; set; } = string.Empty;
-
-        // Lưu trữ vai trò người dùng (Admin / Cashier) để phân quyền giao diện
+        public static string CurrentUsername { get; set; } = string.Empty;
+        // Lưu trữ vai trò người dùng (Admin / Cashier / Warehouse) để phân quyền giao diện
         public static string CurrentRole { get; set; } = string.Empty;
     }
 
@@ -21,6 +21,9 @@ namespace MiniSupermarket.WinForms
         {
             BaseAddress = new Uri("https://localhost:7066/api/") // Port khớp với Swagger của bạn
         };
+
+        // [SỬA 1] Cho phép các Form dùng chung HttpClient này (FormPOS, FormProductManagement...)
+        public static HttpClient Client => _client;
 
         // Hàm gọi API đăng nhập lấy Token
         public static async Task<bool> LoginAsync(string username, string password)
@@ -34,6 +37,14 @@ namespace MiniSupermarket.WinForms
                 using var doc = JsonDocument.Parse(jsonString);
                 SessionManager.JwtToken = doc.RootElement.GetProperty("token").GetString() ?? string.Empty;
                 SessionManager.CurrentRole = doc.RootElement.GetProperty("role").GetString() ?? string.Empty;
+
+                // [SỬA 2] Lưu tên đăng nhập để hiện trên header và gửi kèm khi thanh toán
+                SessionManager.CurrentUsername = username;
+
+                // [SỬA 3] Gắn token mặc định để mọi request sau này (qua Client) đều có Bearer Token
+                _client.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+
                 return true;
             }
             return false;
