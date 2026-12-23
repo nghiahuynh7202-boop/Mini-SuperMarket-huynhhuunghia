@@ -95,7 +95,8 @@ namespace MiniSupermarket.API.Data
                 new Customer { CustomerId = -12, CustomerName = "Lý Mỹ Lệ", PhoneNumber = "0000000012", MembershipRank = "Bạc", RewardPoints = 180 },
                 new Customer { CustomerId = -13, CustomerName = "Vũ Đức Thịnh", PhoneNumber = "0000000013", MembershipRank = "Bạc", RewardPoints = 290 },
                 new Customer { CustomerId = -14, CustomerName = "Phan Bích Thủy", PhoneNumber = "0000000014", MembershipRank = "Vàng", RewardPoints = 480 },
-                new Customer { CustomerId = -15, CustomerName = "Dương Gia Huy", PhoneNumber = "0000000015", MembershipRank = "Chuẩn", RewardPoints = 0 }
+                new Customer { CustomerId = -15, CustomerName = "Dương Gia Huy", PhoneNumber = "0000000015", MembershipRank = "Chuẩn", RewardPoints = 0 },
+                new Customer { CustomerId = Customer.WalkInId, CustomerName = "Khách vãng lai", PhoneNumber = "0000000000", MembershipRank = "Chuẩn", RewardPoints = 0 }
             );
 
             // [MỚI] Tên đăng nhập là duy nhất

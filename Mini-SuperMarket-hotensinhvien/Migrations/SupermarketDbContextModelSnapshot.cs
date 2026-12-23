@@ -295,6 +295,14 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000015",
                             RewardPoints = 0
+                        },
+                        new
+                        {
+                            CustomerId = 15,
+                            CustomerName = "Khách vãng lai",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0000000000",
+                            RewardPoints = 0
                         });
                 });
 

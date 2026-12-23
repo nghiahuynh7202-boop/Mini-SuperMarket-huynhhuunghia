@@ -87,7 +87,7 @@ namespace MiniSupermarket.API.Controllers
         // Admin và Cashier được bán hàng
         [HttpPost("checkout")]
         [Authorize(Roles = "Admin,Cashier")]
-        public async Task<IActionResult> Checkout([FromBody] CheckoutRequestDto request)
+        public async Task<IActionResult> Checkout([FromBody] OrderCheckoutRequestDto request)
         {
             if (request.Items == null || request.Items.Count == 0)
             {
@@ -135,7 +135,7 @@ namespace MiniSupermarket.API.Controllers
                     });
                 }
 
-                // Xác định khách hàng theo SĐT (nếu có); không có hoặc không tìm thấy -> khách vãng lai (CustomerId = null)
+                // Xác định khách hàng theo SĐT (nếu có); không có hoặc không tìm thấy -> khách vãng lai
                 int? customerId = null;
                 Customer? customer = null;
                 if (!string.IsNullOrWhiteSpace(request.CustomerPhone))
@@ -148,13 +148,16 @@ namespace MiniSupermarket.API.Controllers
                     }
                 }
 
+                // Khách vãng lai cũng được cộng điểm như POST /api/checkout, để hủy đơn chỉ trừ đúng số đã cộng
+                customer ??= await _context.Customers.FindAsync(Customer.WalkInId);
+
                 int rewardPoints = (int)(finalAmount / 10000); // Quy đổi điểm thưởng: 10.000đ = 1 điểm
 
                 var order = new Order
                 {
                     OrderCode = $"HD{DateTime.Now:yyyyMMddHHmmss}",
                     CreatedDate = DateTime.Now,
-                    CustomerId = customerId ?? 0, // Nếu CustomerId trong Model đang là int bắt buộc, xem Lưu ý bên dưới
+                    CustomerId = customerId ?? Customer.WalkInId,
                     CashierUsername = request.CashierUsername,
                     TotalItems = totalItems,
                     FinalAmount = finalAmount,
@@ -200,7 +203,7 @@ namespace MiniSupermarket.API.Controllers
     // DTO nhận yêu cầu thanh toán từ FormPOS
     // [LƯU Ý QUAN TRỌNG] KHÔNG nhận UnitPrice từ Client, chỉ nhận ProductId + Quantity,
     // giá luôn được Server tự tra lại từ bảng Products để chống sửa giá từ phía Client.
-    public class CheckoutRequestDto
+    public class OrderCheckoutRequestDto
     {
         public string CashierUsername { get; set; } = string.Empty;
         public string? CustomerPhone { get; set; }

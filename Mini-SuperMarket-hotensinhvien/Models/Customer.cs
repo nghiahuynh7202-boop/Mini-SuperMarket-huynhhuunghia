@@ -9,6 +9,9 @@ namespace MiniSupermarket.API.Models
     [Table("Customers")] // Đặt tên bảng rõ ràng trong SQL Server
     public class Customer
     {
+        // Khách vãng lai: hóa đơn của người không đăng ký thành viên gắn vào ID này (theo đề buổi 5)
+        public const int WalkInId = 15;
+
         // Mã định danh khách hàng (Khóa chính, tự tăng IDENTITY(1,1))
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

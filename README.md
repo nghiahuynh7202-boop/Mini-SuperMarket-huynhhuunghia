@@ -66,5 +66,31 @@ Test nhanh:
 
 Mã HTTP dùng: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict.
 
+## 🧾 Buổi 5: ADO.NET, Stored Procedure, SqlTransaction
+
+| API | Chức năng | Quyền |
+|---|---|---|
+| `GET /api/ado-products/barcode/{barcode}` | Tra mã vạch bằng `SqlDataReader` | Đã đăng nhập |
+| `GET /api/ado-products/disconnected-cache` | Danh sách qua `DataTable` + `SqlDataAdapter` | Đã đăng nhập |
+| `GET /api/ado-products/filter-stock?minStock=50` | Hàng tồn từ mức này trở xuống | Đã đăng nhập |
+| `GET /api/ado-products/count-by-category` | Số sản phẩm theo nhóm | Đã đăng nhập |
+| `GET /api/reports/revenue-by-cashier` | Doanh thu theo thu ngân (stored procedure) | Admin |
+| `GET /api/reports/revenue-by-date-range?fromDate=&toDate=` | Doanh thu theo khoảng ngày | Admin |
+| `GET /api/reports/top-selling-products` | 5 sản phẩm bán chạy | Admin |
+| `POST /api/checkout` | Thanh toán trong một `SqlTransaction`; khách vãng lai gửi `customerId: 15` | Admin, Cashier |
+| `DELETE /api/checkout/cancel/{orderId}` | Hủy đơn, hoàn kho, trừ lại điểm | Admin |
+
+Chạy `Update-Database` để tạo khách vãng lai và 3 stored procedure (không cần chạy script tay trên SSMS).
+
+Bài console Tiết 1 và Tiết 4 nằm ở `BaiTapBuoi5Console/` (không thêm vào `.sln`):
+
+```bash
+dotnet run --project BaiTapBuoi5Console
+```
+
+Chuỗi kết nối mặc định giống `appsettings.json` của API; đổi trong `CauHinh.cs` hoặc đặt biến môi trường `MINIMART_CONNECTION`.
+
+---
+
 👨‍💻 8. Tác giả
 Huỳnh Hữu Nghĩa — MSSV 2124110154 — Lớp CCQ2411E
