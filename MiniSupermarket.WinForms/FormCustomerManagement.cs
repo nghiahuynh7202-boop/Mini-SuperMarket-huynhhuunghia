@@ -14,44 +14,40 @@ namespace MiniSupermarket.WinForms
         public FormCustomerManagement()
         {
             InitializeComponent();
-            AddNavigationButton();
+            BuildLayout();
+            UiTheme.ScaleForDpi(this);
         }
 
-        // Tạo nút chuyển sang trang Quản lý Nhóm hàng (đặt ngay dưới nút Xóa, góc dưới bên phải)
-        private void AddNavigationButton()
+        private void BuildLayout()
         {
-            var btnCategories = new Button
-            {
-                Name = "btnCategories",
-                Text = "← Quản lý Nhóm hàng",
-                Size = new Size(200, 32),
-                UseVisualStyleBackColor = true
-            };
-            btnCategories.Location = new Point(btnDelete.Right - btnCategories.Width, btnDelete.Bottom + 15);
-            btnCategories.Click += btnCategories_Click;
+            btnSearch.Kind = ButtonKind.Primary;
+            btnLoad.Kind = ButtonKind.Soft;
+            btnUpdate.Kind = ButtonKind.Soft;
+            btnDelete.Kind = ButtonKind.Danger;
 
-            // Đặt cùng khung chứa với các nút Thêm mới / Cập nhật / Xóa
-            btnDelete.Parent!.Controls.Add(btnCategories);
-            btnCategories.BringToFront();
+            txtRewardPoints.MaxLength = 9;
+            // Ô điểm chỉ nhận chữ số
+            txtRewardPoints.KeyPress += (s, e) => e.Handled = !char.IsControl(e.KeyChar) && !char.IsAsciiDigit(e.KeyChar);
+
+            UiTheme.BuildCrud(this, new Control[] { txtKeyword, btnSearch, btnLoad }, dgvCustomers,
+                new (string, Control)[]
+                {
+                    ("Mã KH", txtCustomerId), ("Tên khách hàng", txtCustomerName), ("Số điện thoại", txtPhoneNumber),
+                    ("Địa chỉ", txtAddress), ("Điểm", txtRewardPoints), ("Hạng thẻ", cboMembershipRank)
+                },
+                new[] { btnAdd, btnUpdate, btnDelete });
         }
 
-        // Chuyển sang trang Quản lý Nhóm hàng
-        private void btnCategories_Click(object? sender, EventArgs e)
+        // Dữ liệu dán vào không qua KeyPress nên kiểm tra lại trước khi lưu
+        private bool TryReadPoints(out int points)
         {
-            // Nếu form này được mở từ form Nhóm hàng thì chỉ cần đóng lại để quay về
-            if (this.Owner is FormCategoryManagement)
-            {
-                this.Close();
-                return;
-            }
+            string text = txtRewardPoints.Text.Trim();
+            if (text.Length == 0) { points = 0; return true; }
+            if (int.TryParse(text, out points) && points >= 0) return true;
 
-            // Nếu form này được mở trực tiếp thì mở form Nhóm hàng
-            this.Hide();
-            using (var categoryForm = new FormCategoryManagement())
-            {
-                categoryForm.ShowDialog(this);
-            }
-            this.Show();
+            MessageBox.Show("Điểm phải là số nguyên không âm!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            txtRewardPoints.Focus();
+            return false;
         }
 
         // Tạo HttpClient có gắn sẵn Bearer Token lấy từ SessionManager
@@ -180,6 +176,8 @@ namespace MiniSupermarket.WinForms
             dgvCustomers.Columns["Address"].HeaderText = "Địa chỉ";
             dgvCustomers.Columns["RewardPoints"].HeaderText = "Điểm";
             dgvCustomers.Columns["MembershipRank"].HeaderText = "Hạng thẻ";
+            dgvCustomers.Columns["CustomerId"].FillWeight = 45;
+            dgvCustomers.Columns["RewardPoints"].FillWeight = 50;
         }
 
         // Nút Tải lại danh sách
@@ -206,7 +204,7 @@ namespace MiniSupermarket.WinForms
         // Nút THÊM MỚI (CREATE)
         private async void btnAdd_Click(object sender, EventArgs e)
         {
-            int.TryParse(txtRewardPoints.Text, out int points);
+            if (!TryReadPoints(out int points)) return;
 
             var newCustomer = new
             {
@@ -249,7 +247,7 @@ namespace MiniSupermarket.WinForms
             }
 
             int id = int.Parse(txtCustomerId.Text);
-            int.TryParse(txtRewardPoints.Text, out int points);
+            if (!TryReadPoints(out int points)) return;
 
             var updateCustomer = new
             {
@@ -293,7 +291,7 @@ namespace MiniSupermarket.WinForms
             }
 
             int id = int.Parse(txtCustomerId.Text);
-            var confirm = MessageBox.Show($"Bạn có chắc muốn xóa khách hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var confirm = MessageBox.Show($"Bạn có chắc muốn xóa khách hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (confirm != DialogResult.Yes) return;
 
             try

@@ -12,36 +12,21 @@ namespace MiniSupermarket.WinForms
         public FormCategoryManagement()
         {
             InitializeComponent();
-            //AddNavigationButton();
+            BuildLayout();
+            UiTheme.ScaleForDpi(this);
         }
 
-        // Tạo nút chuyển sang trang Quản lý Khách hàng (đặt ngay dưới nút Xóa, góc dưới bên phải)
-        private void AddNavigationButton()
+        private void BuildLayout()
         {
-            var btnCustomers = new Button
-            {
-                Name = "btnCustomers",
-                Text = "Quản lý Khách hàng →",
-                Size = new Size(200, 32),
-                UseVisualStyleBackColor = true
-            };
-            btnCustomers.Location = new Point(btnDelete.Right - btnCustomers.Width, btnDelete.Bottom + 15);
-            btnCustomers.Click += btnCustomers_Click;
+            btnSearch.Kind = ButtonKind.Primary;
+            btnLoad.Kind = ButtonKind.Soft;
+            btnUpdate.Kind = ButtonKind.Soft;
+            btnDelete.Kind = ButtonKind.Danger;
 
-            // Đặt cùng khung chứa với các nút Thêm mới / Cập nhật / Xóa
-            btnDelete.Parent!.Controls.Add(btnCustomers);
-            btnCustomers.BringToFront();
-        }
-
-        // Chuyển sang trang Quản lý Khách hàng
-        private void btnCustomers_Click(object? sender, EventArgs e)
-        {
-            this.Hide(); // Ẩn form Nhóm hàng
-            using (var customerForm = new FormCustomerManagement())
-            {
-                customerForm.ShowDialog(this); // Mở form Khách hàng, chờ đến khi đóng
-            }
-            this.Show(); // Quay lại form Nhóm hàng
+            txtDescription.Multiline = true;
+            UiTheme.BuildCrud(this, new Control[] { txtKeyword, btnSearch, btnLoad }, dgvCategories,
+                new (string, Control)[] { ("Mã ID", txtId), ("Tên nhóm hàng", txtCategoryName), ("Mô tả", txtDescription) },
+                new[] { btnAdd, btnUpdate, btnDelete });
         }
 
         // Tạo HttpClient có gắn sẵn Bearer Token lấy từ SessionManager
@@ -109,6 +94,7 @@ namespace MiniSupermarket.WinForms
             dgvCategories.Columns["CategoryId"].HeaderText = "Mã ID";
             dgvCategories.Columns["CategoryName"].HeaderText = "Tên Nhóm hàng";
             dgvCategories.Columns["Description"].HeaderText = "Mô Tả";
+            dgvCategories.Columns["CategoryId"].FillWeight = 30;
         }
 
         // Nút Tải lại
@@ -207,7 +193,7 @@ namespace MiniSupermarket.WinForms
             }
 
             int id = int.Parse(txtId.Text);
-            var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (confirm == DialogResult.Yes)
             {
                 try

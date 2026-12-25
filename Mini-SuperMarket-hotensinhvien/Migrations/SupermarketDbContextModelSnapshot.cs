@@ -179,6 +179,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = 1,
+                            Address = "45 Đồng Khởi, Phường Sài Gòn, TP. Hồ Chí Minh",
                             CustomerName = "Nguyễn Văn A",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0901122334",
@@ -187,6 +188,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = 2,
+                            Address = "128 Lê Lai, Phường Bến Thành, TP. Hồ Chí Minh",
                             CustomerName = "Trần Thị B",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0918877665",
@@ -195,6 +197,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = 3,
+                            Address = "212 Hai Bà Trưng, Phường Tân Định, TP. Hồ Chí Minh",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
@@ -203,6 +206,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -4,
+                            Address = "364 Nguyễn Đình Chiểu, Phường Bàn Cờ, TP. Hồ Chí Minh",
                             CustomerName = "Phạm Hồng Nhung",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0000000004",
@@ -211,6 +215,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -5,
+                            Address = "57 Châu Văn Liêm, Phường Chợ Lớn, TP. Hồ Chí Minh",
                             CustomerName = "Võ Thành Nam",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000005",
@@ -219,6 +224,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -6,
+                            Address = "90 Phan Đăng Lưu, Phường Gia Định, TP. Hồ Chí Minh",
                             CustomerName = "Đỗ Thị Mỹ Duyên",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000006",
@@ -227,6 +233,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -7,
+                            Address = "245 Nguyễn Thị Thập, Phường Tân Hưng, TP. Hồ Chí Minh",
                             CustomerName = "Hoàng Quốc Bảo",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000007",
@@ -235,6 +242,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -8,
+                            Address = "18 Phan Đình Phùng, Phường Cầu Kiệu, TP. Hồ Chí Minh",
                             CustomerName = "Bùi Lan Hương",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0000000008",
@@ -243,6 +251,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -9,
+                            Address = "402 Cộng Hòa, Phường Tân Bình, TP. Hồ Chí Minh",
                             CustomerName = "Đặng Tuấn Kiệt",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000009",
@@ -251,6 +260,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -10,
+                            Address = "76 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh",
                             CustomerName = "Ngô Thanh Vân",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0000000010",
@@ -259,6 +269,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -11,
+                            Address = "153 Lê Văn Việt, Phường Tăng Nhơn Phú, TP. Hồ Chí Minh",
                             CustomerName = "Trương Đình Trọng",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000011",
@@ -267,6 +278,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -12,
+                            Address = "35 Mai Chí Thọ, Phường An Khánh, TP. Hồ Chí Minh",
                             CustomerName = "Lý Mỹ Lệ",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000012",
@@ -275,6 +287,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -13,
+                            Address = "210 Cách Mạng Tháng Tám, Phường Thủ Dầu Một, TP. Hồ Chí Minh",
                             CustomerName = "Vũ Đức Thịnh",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0000000013",
@@ -283,6 +296,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -14,
+                            Address = "88 Trần Hưng Đạo, Phường Dĩ An, TP. Hồ Chí Minh",
                             CustomerName = "Phan Bích Thủy",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0000000014",
@@ -291,6 +305,7 @@ namespace Mini_SuperMarket_hotensinhvien.Migrations
                         new
                         {
                             CustomerId = -15,
+                            Address = "124 Lê Hồng Phong, Phường Vũng Tàu, TP. Hồ Chí Minh",
                             CustomerName = "Dương Gia Huy",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000015",

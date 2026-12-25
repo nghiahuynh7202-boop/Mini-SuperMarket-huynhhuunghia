@@ -12,12 +12,13 @@ namespace MiniSupermarket.WinForms
         private DataGridView dgvUsers = null!;
         private TextBox txtUsername = null!, txtFullName = null!, txtPassword = null!;
         private ComboBox cboRole = null!;
-        private Button btnAddUser = null!, btnResetPassword = null!, btnToggleLock = null!;
+        private RoundedButton btnAddUser = null!, btnResetPassword = null!, btnToggleLock = null!;
 
         public FormUserManagement()
         {
             InitializeComponent();
             BuildUI();
+            UiTheme.ScaleForDpi(this);
 
             cboRole.Items.AddRange(new object[] { "Admin", "Cashier", "Warehouse" });
             cboRole.SelectedIndex = 1;
@@ -30,83 +31,34 @@ namespace MiniSupermarket.WinForms
         // =====================================================
         private void BuildUI()
         {
-            this.BackColor = Color.FromArgb(244, 245, 247);
-
-            // Khu vực nhập liệu bên phải
-            var right = new TableLayoutPanel
-            {
-                Dock = DockStyle.Right,
-                Width = 320,
-                ColumnCount = 1,
-                Padding = new Padding(10)
-            };
-
             txtUsername = new TextBox();
             txtFullName = new TextBox();
             txtPassword = new TextBox { UseSystemPasswordChar = true };
             cboRole = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
 
-            AddField(right, "Tên đăng nhập:", txtUsername);
-            AddField(right, "Họ và tên:", txtFullName);
-            AddField(right, "Mật khẩu:", txtPassword);
-            AddField(right, "Vai trò:", cboRole);
-
-            btnAddUser = MakeButton("Thêm tài khoản", Color.FromArgb(22, 120, 60));
-            btnResetPassword = MakeButton("Đặt lại mật khẩu (123456)", Color.FromArgb(41, 100, 180));
-            btnToggleLock = MakeButton("Khóa / Mở khóa", Color.FromArgb(192, 57, 43));
-
+            btnAddUser = new RoundedButton { Text = "Thêm tài khoản" };
+            btnResetPassword = new RoundedButton { Text = "Đặt lại mật khẩu (123456)", Kind = ButtonKind.Soft };
+            btnToggleLock = new RoundedButton { Text = "Khóa / Mở khóa", Kind = ButtonKind.Danger };
             btnAddUser.Click += btnAddUser_Click;
             btnResetPassword.Click += btnResetPassword_Click;
             btnToggleLock.Click += btnToggleLock_Click;
 
-            foreach (var b in new[] { btnAddUser, btnResetPassword, btnToggleLock })
-            {
-                b.Dock = DockStyle.Fill;
-                b.Margin = new Padding(0, 4, 0, 4);
-                right.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-                right.Controls.Add(b);
-            }
-
-            // Lưới danh sách nhân viên
             dgvUsers = new DataGridView
             {
-                Dock = DockStyle.Fill,
                 ReadOnly = true,
                 AllowUserToAddRows = false,
-                RowHeadersVisible = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
                 MultiSelect = false,
-                BackgroundColor = Color.White,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
             };
 
-            // Control Fill thêm TRƯỚC, control Right thêm SAU
-            this.Controls.Add(dgvUsers);
-            this.Controls.Add(right);
-        }
-
-        private static Button MakeButton(string text, Color color)
-        {
-            var b = new Button
-            {
-                Text = text,
-                Height = 38,
-                BackColor = color,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
-            };
-            b.FlatAppearance.BorderSize = 0;
-            return b;
-        }
-
-        private static void AddField(TableLayoutPanel panel, string label, Control input)
-        {
-            panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            panel.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(0, 6, 0, 0) });
-            input.Dock = DockStyle.Fill;
-            panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            panel.Controls.Add(input);
+            UiTheme.BuildCrud(this, Array.Empty<Control>(), dgvUsers,
+                new (string, Control)[]
+                {
+                    ("Tên đăng nhập", txtUsername), ("Họ và tên", txtFullName),
+                    ("Mật khẩu", txtPassword), ("Vai trò", cboRole)
+                },
+                new[] { btnAddUser, btnResetPassword, btnToggleLock });
         }
 
         // =====================================================
@@ -247,6 +199,10 @@ namespace MiniSupermarket.WinForms
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            string action = user.IsActive ? "Khóa" : "Mở khóa";
+            if (MessageBox.Show($"{action} tài khoản '{user.Username}'?", "Xác nhận", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
 
             try
             {

@@ -11,11 +11,12 @@ namespace MiniSupermarket.WinForms
     public partial class FormProductManagement : Form
     {
         private List<ProductDto> _allProducts = new();
+        private Dictionary<int, string> _categoryNames = new();
 
         // ===== Thanh trên =====
         private TextBox txtSearchBarcode = null!;
         private ComboBox cboFilterCategory = null!;
-        private Button btnSearch = null!;
+        private RoundedButton btnSearch = null!;
 
         // ===== Lưới trung tâm =====
         private DataGridView dgvProducts = null!;
@@ -24,68 +25,44 @@ namespace MiniSupermarket.WinForms
         private TextBox txtId = null!, txtBarcode = null!, txtProductName = null!;
         private NumericUpDown nudPrice = null!, nudStock = null!;
         private ComboBox cboCategory = null!;
-        private Button btnLoad = null!, btnAdd = null!, btnUpdate = null!, btnDelete = null!;
+        private RoundedButton btnLoad = null!, btnAdd = null!, btnUpdate = null!, btnDelete = null!;
 
         public FormProductManagement()
         {
             InitializeComponent();
             BuildUI();
+            UiTheme.ScaleForDpi(this);
             this.Load += FormProductManagement_Load;
         }
 
         // =====================================================
-        // 1. DỰNG GIAO DIỆN BẰNG CODE (trái 68% - phải 32%)
+        // 1. DỰNG GIAO DIỆN BẰNG CODE (bảng bên trái, ô nhập bên phải)
         // =====================================================
         private void BuildUI()
         {
-            this.BackColor = Color.FromArgb(244, 245, 247);
-
-            // ---- Thanh trên: tìm kiếm & lọc ----
-            var top = new FlowLayoutPanel
-            {
-                Dock = DockStyle.Top,
-                Height = 50,
-                Padding = new Padding(10, 10, 0, 0)
-            };
-            txtSearchBarcode = new TextBox { Width = 220, PlaceholderText = "Tìm theo mã vạch..." };
-            cboFilterCategory = new ComboBox { Width = 200, DropDownStyle = ComboBoxStyle.DropDownList };
-            btnSearch = MakeButton("🔍 Tìm", Color.FromArgb(41, 100, 180));
+            txtSearchBarcode = new TextBox { PlaceholderText = "Tìm theo tên hoặc mã vạch..." };
+            cboFilterCategory = new ComboBox { Width = 220, DropDownStyle = ComboBoxStyle.DropDownList };
+            btnSearch = new RoundedButton { Text = "Tìm", Width = 90 };
             btnSearch.Click += btnSearch_Click;
-            top.Controls.AddRange(new Control[] { txtSearchBarcode, cboFilterCategory, btnSearch });
-
-            // ---- Khung 2 cột: lưới (68%) | chi tiết (32%) ----
-            var layout = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 2,
-                RowCount = 1,
-                Padding = new Padding(10)
-            };
-            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 68F));
-            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
-            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            btnLoad = new RoundedButton { Text = "Tải lại", Width = 90, Kind = ButtonKind.Soft };
+            btnLoad.Click += btnLoad_Click;
 
             dgvProducts = new DataGridView
             {
-                Dock = DockStyle.Fill,
                 ReadOnly = true,
                 AllowUserToAddRows = false,
-                RowHeadersVisible = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                BackgroundColor = Color.White,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                AutoGenerateColumns = false
             };
+            AddColumn("ProductId", "Mã SP", 45);
+            AddColumn("Barcode", "Mã vạch", 100);
+            AddColumn("ProductName", "Tên sản phẩm", 220);
+            AddColumn("Price", "Đơn giá", 70, DataGridViewContentAlignment.MiddleRight);
+            AddColumn("StockQuantity", "Tồn kho", 55, DataGridViewContentAlignment.MiddleRight);
+            AddColumn("CategoryId", "Nhóm hàng", 110);
+            dgvProducts.CellFormatting += dgvProducts_CellFormatting;
             dgvProducts.CellClick += dgvProducts_CellClick;
-            layout.Controls.Add(dgvProducts, 0, 0);
-
-            // ---- Khu vực chi tiết bên phải ----
-            var right = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                Padding = new Padding(15, 0, 0, 0),
-                AutoScroll = true
-            };
 
             txtId = new TextBox { ReadOnly = true };
             txtBarcode = new TextBox();
@@ -94,60 +71,47 @@ namespace MiniSupermarket.WinForms
             nudStock = new NumericUpDown { Maximum = 1_000_000 };
             cboCategory = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
 
-            AddField(right, "ID:", txtId);
-            AddField(right, "Mã vạch:", txtBarcode);
-            AddField(right, "Tên sản phẩm:", txtProductName);
-            AddField(right, "Đơn giá:", nudPrice);
-            AddField(right, "Tồn kho:", nudStock);
-            AddField(right, "Nhóm hàng:", cboCategory);
-
-            btnLoad = MakeButton("Tải lại", Color.Gray);
-            btnAdd = MakeButton("Thêm", Color.FromArgb(22, 120, 60));
-            btnUpdate = MakeButton("Cập nhật", Color.FromArgb(41, 100, 180));
-            btnDelete = MakeButton("Xóa", Color.FromArgb(192, 57, 43));
-            btnLoad.Click += btnLoad_Click;
+            btnAdd = new RoundedButton { Text = "Thêm" };
+            btnUpdate = new RoundedButton { Text = "Cập nhật", Kind = ButtonKind.Soft };
+            btnDelete = new RoundedButton { Text = "Xóa", Kind = ButtonKind.Danger };
             btnAdd.Click += btnAdd_Click;
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
 
-            foreach (var b in new[] { btnLoad, btnAdd, btnUpdate, btnDelete })
-            {
-                b.Dock = DockStyle.Fill;
-                b.Margin = new Padding(0, 4, 0, 4);
-                right.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-                right.Controls.Add(b);
-            }
-
-            layout.Controls.Add(right, 1, 0);
-
-            // Control Fill thêm TRƯỚC, control Top thêm SAU
-            this.Controls.Add(layout);
-            this.Controls.Add(top);
+            UiTheme.BuildCrud(this, new Control[] { txtSearchBarcode, cboFilterCategory, btnSearch, btnLoad }, dgvProducts,
+                new (string, Control)[]
+                {
+                    ("ID", txtId), ("Mã vạch", txtBarcode), ("Tên sản phẩm", txtProductName),
+                    ("Đơn giá", nudPrice), ("Tồn kho", nudStock), ("Nhóm hàng", cboCategory)
+                },
+                new[] { btnAdd, btnUpdate, btnDelete });
         }
 
-        private static Button MakeButton(string text, Color color)
+        private void AddColumn(string name, string header, float weight,
+            DataGridViewContentAlignment alignment = DataGridViewContentAlignment.MiddleLeft)
         {
-            var b = new Button
+            var column = new DataGridViewTextBoxColumn
             {
-                Text = text,
-                Height = 36,
-                Width = 90,
-                BackColor = color,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
+                Name = name, DataPropertyName = name, HeaderText = header, FillWeight = weight
             };
-            b.FlatAppearance.BorderSize = 0;
-            return b;
+            column.DefaultCellStyle.Alignment = alignment;
+            dgvProducts.Columns.Add(column);
         }
 
-        private static void AddField(TableLayoutPanel panel, string label, Control input)
+        // Hiện giá có dấu phân cách và tên nhóm hàng thay cho mã số
+        private void dgvProducts_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
         {
-            panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            panel.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(0, 6, 0, 0) });
-            input.Dock = DockStyle.Fill;
-            panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            panel.Controls.Add(input);
+            string column = dgvProducts.Columns[e.ColumnIndex].Name;
+            if (column == "Price" && e.Value is decimal price)
+            {
+                e.Value = UiTheme.Money(price);
+                e.FormattingApplied = true;
+            }
+            else if (column == "CategoryId" && e.Value is int id && _categoryNames.TryGetValue(id, out var name))
+            {
+                e.Value = name;
+                e.FormattingApplied = true;
+            }
         }
 
         // =====================================================
@@ -165,6 +129,8 @@ namespace MiniSupermarket.WinForms
             {
                 var categories = await ApiClientService.Client
                     .GetFromJsonAsync<List<CategoryDto>>("categories") ?? new List<CategoryDto>();
+
+                _categoryNames = categories.ToDictionary(c => c.CategoryId, c => c.CategoryName);
 
                 // Combo lọc: thêm mục "Tất cả" ở đầu (dùng danh sách riêng)
                 var filterList = new List<CategoryDto>
@@ -203,37 +169,20 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Lọc theo mã vạch và nhóm hàng (lọc ngay trên dữ liệu đã tải)
+        // Lọc theo tên hoặc mã vạch và nhóm hàng (lọc ngay trên dữ liệu đã tải)
         private void ApplyFilter()
         {
             IEnumerable<ProductDto> query = _allProducts;
 
             string keyword = txtSearchBarcode.Text.Trim();
             if (keyword.Length > 0)
-                query = query.Where(p => p.Barcode.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+                query = query.Where(p => p.Barcode.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                    || p.ProductName.Contains(keyword, StringComparison.CurrentCultureIgnoreCase));
 
             if (cboFilterCategory.SelectedValue is int categoryId && categoryId > 0)
                 query = query.Where(p => p.CategoryId == categoryId);
 
             dgvProducts.DataSource = query.ToList();
-            SetColumnHeaders();
-        }
-
-        private void SetColumnHeaders()
-        {
-            if (dgvProducts.Columns.Count == 0) return;
-            SetHeader("ProductId", "Mã SP");
-            SetHeader("Barcode", "Mã vạch");
-            SetHeader("ProductName", "Tên sản phẩm");
-            SetHeader("Price", "Đơn giá");
-            SetHeader("StockQuantity", "Tồn kho");
-            SetHeader("CategoryId", "Mã nhóm");
-        }
-
-        private void SetHeader(string column, string header)
-        {
-            if (dgvProducts.Columns.Contains(column))
-                dgvProducts.Columns[column]!.HeaderText = header;
         }
 
         // =====================================================
@@ -345,7 +294,7 @@ namespace MiniSupermarket.WinForms
             int id = int.Parse(txtId.Text);
 
             if (MessageBox.Show($"Xác nhận xóa sản phẩm ID = {id}?", "Xác nhận",
-                    MessageBoxButtons.YesNo) == DialogResult.Yes)
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
             {
                 try
                 {

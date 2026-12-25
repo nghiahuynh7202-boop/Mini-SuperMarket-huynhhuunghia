@@ -18,8 +18,8 @@
         private void InitializeComponent()
         {
             grpSearch = new GroupBox();
-            btnLoad = new Button();
-            btnSearch = new Button();
+            btnLoad = new RoundedButton();
+            btnSearch = new RoundedButton();
             txtKeyword = new TextBox();
             grpList = new GroupBox();
             dgvCategories = new DataGridView();
@@ -30,9 +30,9 @@
             txtId = new TextBox();
             txtCategoryName = new TextBox();
             txtDescription = new TextBox();
-            btnAdd = new Button();
-            btnUpdate = new Button();
-            btnDelete = new Button();
+            btnAdd = new RoundedButton();
+            btnUpdate = new RoundedButton();
+            btnDelete = new RoundedButton();
             grpSearch.SuspendLayout();
             grpList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
@@ -69,7 +69,6 @@
             btnSearch.Size = new Size(90, 25);
             btnSearch.TabIndex = 1;
             btnSearch.Text = "Tìm kiếm";
-            btnSearch.UseVisualStyleBackColor = true;
             btnSearch.Click += btnSearch_Click;
             // 
             // btnLoad
@@ -80,7 +79,6 @@
             btnLoad.Size = new Size(90, 25);
             btnLoad.TabIndex = 2;
             btnLoad.Text = "Tải lại";
-            btnLoad.UseVisualStyleBackColor = true;
             btnLoad.Click += btnLoad_Click;
             // 
             // grpList
@@ -188,7 +186,6 @@
             btnAdd.Size = new Size(85, 32);
             btnAdd.TabIndex = 6;
             btnAdd.Text = "Thêm mới";
-            btnAdd.UseVisualStyleBackColor = true;
             btnAdd.Click += btnAdd_Click;
             // 
             // btnUpdate
@@ -198,7 +195,6 @@
             btnUpdate.Size = new Size(85, 32);
             btnUpdate.TabIndex = 7;
             btnUpdate.Text = "Cập nhật";
-            btnUpdate.UseVisualStyleBackColor = true;
             btnUpdate.Click += btnUpdate_Click;
             // 
             // btnDelete
@@ -208,7 +204,6 @@
             btnDelete.Size = new Size(85, 32);
             btnDelete.TabIndex = 8;
             btnDelete.Text = "Xóa";
-            btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
             // FormCategoryManagement
@@ -236,8 +231,8 @@
 
         private GroupBox grpSearch;
         private TextBox txtKeyword;
-        private Button btnSearch;
-        private Button btnLoad;
+        private RoundedButton btnSearch;
+        private RoundedButton btnLoad;
         private GroupBox grpList;
         private DataGridView dgvCategories;
         private GroupBox grpInfo;
@@ -247,8 +242,8 @@
         private TextBox txtId;
         private TextBox txtCategoryName;
         private TextBox txtDescription;
-        private Button btnAdd;
-        private Button btnUpdate;
-        private Button btnDelete;
+        private RoundedButton btnAdd;
+        private RoundedButton btnUpdate;
+        private RoundedButton btnDelete;
     }
 }

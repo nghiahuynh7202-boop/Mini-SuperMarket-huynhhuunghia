@@ -81,21 +81,21 @@ namespace MiniSupermarket.API.Data
 
             // Nạp sẵn 15 khách hàng mẫu. Dùng ID âm cho các mẫu mới để dành ID dương cho dữ liệu tự tăng.
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", MembershipRank = "Vàng", RewardPoints = 150 },
-                new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", MembershipRank = "Bạc", RewardPoints = 50 },
-                new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", MembershipRank = "Chuẩn", RewardPoints = 10 },
-                new Customer { CustomerId = -4, CustomerName = "Phạm Hồng Nhung", PhoneNumber = "0000000004", MembershipRank = "Bạch Kim", RewardPoints = 520 },
-                new Customer { CustomerId = -5, CustomerName = "Võ Thành Nam", PhoneNumber = "0000000005", MembershipRank = "Chuẩn", RewardPoints = 80 },
-                new Customer { CustomerId = -6, CustomerName = "Đỗ Thị Mỹ Duyên", PhoneNumber = "0000000006", MembershipRank = "Bạc", RewardPoints = 210 },
-                new Customer { CustomerId = -7, CustomerName = "Hoàng Quốc Bảo", PhoneNumber = "0000000007", MembershipRank = "Chuẩn", RewardPoints = 15 },
-                new Customer { CustomerId = -8, CustomerName = "Bùi Lan Hương", PhoneNumber = "0000000008", MembershipRank = "Vàng", RewardPoints = 410 },
-                new Customer { CustomerId = -9, CustomerName = "Đặng Tuấn Kiệt", PhoneNumber = "0000000009", MembershipRank = "Chuẩn", RewardPoints = 95 },
-                new Customer { CustomerId = -10, CustomerName = "Ngô Thanh Vân", PhoneNumber = "0000000010", MembershipRank = "Bạch Kim", RewardPoints = 650 },
-                new Customer { CustomerId = -11, CustomerName = "Trương Đình Trọng", PhoneNumber = "0000000011", MembershipRank = "Chuẩn", RewardPoints = 30 },
-                new Customer { CustomerId = -12, CustomerName = "Lý Mỹ Lệ", PhoneNumber = "0000000012", MembershipRank = "Bạc", RewardPoints = 180 },
-                new Customer { CustomerId = -13, CustomerName = "Vũ Đức Thịnh", PhoneNumber = "0000000013", MembershipRank = "Bạc", RewardPoints = 290 },
-                new Customer { CustomerId = -14, CustomerName = "Phan Bích Thủy", PhoneNumber = "0000000014", MembershipRank = "Vàng", RewardPoints = 480 },
-                new Customer { CustomerId = -15, CustomerName = "Dương Gia Huy", PhoneNumber = "0000000015", MembershipRank = "Chuẩn", RewardPoints = 0 },
+                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "45 Đồng Khởi, Phường Sài Gòn, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 150 },
+                new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "128 Lê Lai, Phường Bến Thành, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 50 },
+                new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "212 Hai Bà Trưng, Phường Tân Định, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 10 },
+                new Customer { CustomerId = -4, CustomerName = "Phạm Hồng Nhung", PhoneNumber = "0000000004", Address = "364 Nguyễn Đình Chiểu, Phường Bàn Cờ, TP. Hồ Chí Minh", MembershipRank = "Bạch Kim", RewardPoints = 520 },
+                new Customer { CustomerId = -5, CustomerName = "Võ Thành Nam", PhoneNumber = "0000000005", Address = "57 Châu Văn Liêm, Phường Chợ Lớn, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 80 },
+                new Customer { CustomerId = -6, CustomerName = "Đỗ Thị Mỹ Duyên", PhoneNumber = "0000000006", Address = "90 Phan Đăng Lưu, Phường Gia Định, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 210 },
+                new Customer { CustomerId = -7, CustomerName = "Hoàng Quốc Bảo", PhoneNumber = "0000000007", Address = "245 Nguyễn Thị Thập, Phường Tân Hưng, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 15 },
+                new Customer { CustomerId = -8, CustomerName = "Bùi Lan Hương", PhoneNumber = "0000000008", Address = "18 Phan Đình Phùng, Phường Cầu Kiệu, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 410 },
+                new Customer { CustomerId = -9, CustomerName = "Đặng Tuấn Kiệt", PhoneNumber = "0000000009", Address = "402 Cộng Hòa, Phường Tân Bình, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 95 },
+                new Customer { CustomerId = -10, CustomerName = "Ngô Thanh Vân", PhoneNumber = "0000000010", Address = "76 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh", MembershipRank = "Bạch Kim", RewardPoints = 650 },
+                new Customer { CustomerId = -11, CustomerName = "Trương Đình Trọng", PhoneNumber = "0000000011", Address = "153 Lê Văn Việt, Phường Tăng Nhơn Phú, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 30 },
+                new Customer { CustomerId = -12, CustomerName = "Lý Mỹ Lệ", PhoneNumber = "0000000012", Address = "35 Mai Chí Thọ, Phường An Khánh, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 180 },
+                new Customer { CustomerId = -13, CustomerName = "Vũ Đức Thịnh", PhoneNumber = "0000000013", Address = "210 Cách Mạng Tháng Tám, Phường Thủ Dầu Một, TP. Hồ Chí Minh", MembershipRank = "Bạc", RewardPoints = 290 },
+                new Customer { CustomerId = -14, CustomerName = "Phan Bích Thủy", PhoneNumber = "0000000014", Address = "88 Trần Hưng Đạo, Phường Dĩ An, TP. Hồ Chí Minh", MembershipRank = "Vàng", RewardPoints = 480 },
+                new Customer { CustomerId = -15, CustomerName = "Dương Gia Huy", PhoneNumber = "0000000015", Address = "124 Lê Hồng Phong, Phường Vũng Tàu, TP. Hồ Chí Minh", MembershipRank = "Chuẩn", RewardPoints = 0 },
                 new Customer { CustomerId = Customer.WalkInId, CustomerName = "Khách vãng lai", PhoneNumber = "0000000000", MembershipRank = "Chuẩn", RewardPoints = 0 }
             );
 
