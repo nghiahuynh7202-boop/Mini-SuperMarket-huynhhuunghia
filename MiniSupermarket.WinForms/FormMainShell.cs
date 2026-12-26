@@ -15,11 +15,16 @@ namespace MiniSupermarket.WinForms
         private readonly Panel panelMainContent = new() { Dock = DockStyle.Fill, BackColor = UiTheme.Page };
         private readonly FlowLayoutPanel panelNav = new()
         {
-            Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, BackColor = UiTheme.Primary
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.TopDown,
+            WrapContents = false,
+            BackColor = UiTheme.Primary
         };
         private readonly Label lblTitle = new()
         {
-            Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(16, 0, 0, 0)
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleLeft,
+            Padding = new Padding(16, 0, 0, 0)
         };
         private readonly Label lblUserName = new() { Dock = DockStyle.Top, Height = 22, ForeColor = Color.White };
         private readonly Label lblUserRole = new() { Dock = DockStyle.Top, Height = 26, ForeColor = UiTheme.SideMuted };
@@ -30,6 +35,8 @@ namespace MiniSupermarket.WinForms
 
         private readonly RoundedButton btnPOS = MakeNavButton("Quầy thu ngân", "\uE7BF");
         private readonly RoundedButton btnCustomer = MakeNavButton("Khách hàng", "\uE77B");
+        private readonly RoundedButton btnProductView = MakeNavButton("Danh sách sản phẩm", "\uE71D");
+        private readonly RoundedButton btnTodayOrders = MakeNavButton("Đơn bán hôm nay", "\uE81C");
         private readonly RoundedButton btnCategory = MakeNavButton("Danh mục", "\uE8B7");
         private readonly RoundedButton btnProduct = MakeNavButton("Sản phẩm", "\uE7B8");
         private readonly RoundedButton btnReports = MakeNavButton("Báo cáo doanh thu", "\uE9D2");
@@ -64,15 +71,24 @@ namespace MiniSupermarket.WinForms
 
         private static Label MakeGroupLabel(string text) => new()
         {
-            Text = text, Width = 220, Height = 30, Padding = new Padding(14, 0, 0, 4),
-            TextAlign = ContentAlignment.BottomLeft, ForeColor = UiTheme.SideMuted,
-            Font = UiTheme.Font(9F, FontStyle.Bold), Margin = new Padding(0, 6, 0, 2)
+            Text = text,
+            Width = 220,
+            Height = 30,
+            Padding = new Padding(14, 0, 0, 4),
+            TextAlign = ContentAlignment.BottomLeft,
+            ForeColor = UiTheme.SideMuted,
+            Font = UiTheme.Font(9F, FontStyle.Bold),
+            Margin = new Padding(0, 6, 0, 2)
         };
 
         private static RoundedButton MakeNavButton(string text, string glyph) => new()
         {
-            Text = text, IconGlyph = glyph, Kind = ButtonKind.Nav,
-            Width = 200, Height = 40, Margin = new Padding(10, 2, 10, 2)
+            Text = text,
+            IconGlyph = glyph,
+            Kind = ButtonKind.Nav,
+            Width = 200,
+            Height = 40,
+            Margin = new Padding(10, 2, 10, 2)
         };
 
         private void BuildUI()
@@ -82,20 +98,26 @@ namespace MiniSupermarket.WinForms
 
             var logo = new Label
             {
-                Text = "MiniMart POS", Dock = DockStyle.Top, Height = 60, ForeColor = Color.White,
-                Font = UiTheme.Font(14F, FontStyle.Bold), TextAlign = ContentAlignment.MiddleLeft,
+                Text = "MiniMart POS",
+                Dock = DockStyle.Top,
+                Height = 60,
+                ForeColor = Color.White,
+                Font = UiTheme.Font(14F, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleLeft,
                 Padding = new Padding(16, 0, 0, 0)
             };
 
             btnPOS.Click += btnPOS_Click;
             btnCustomer.Click += btnCustomer_Click;
+            btnProductView.Click += btnProductView_Click;
+            btnTodayOrders.Click += btnTodayOrders_Click;
             btnCategory.Click += btnCategory_Click;
             btnProduct.Click += btnProduct_Click;
             btnReports.Click += btnReports_Click;
             btnUserManage.Click += btnUserManage_Click;
             panelNav.Controls.AddRange(new Control[]
             {
-                lblGroupSales, btnPOS, btnCustomer,
+                lblGroupSales, btnPOS, btnProductView, btnTodayOrders, btnCustomer,
                 lblGroupStock, btnCategory, btnProduct,
                 lblGroupAdmin, btnReports, btnUserManage
             });
@@ -118,8 +140,11 @@ namespace MiniSupermarket.WinForms
             lblTitle.ForeColor = UiTheme.Ink;
             var lblDate = new Label
             {
-                Dock = DockStyle.Right, Width = 260, TextAlign = ContentAlignment.MiddleRight,
-                Padding = new Padding(0, 0, 16, 0), ForeColor = UiTheme.Muted,
+                Dock = DockStyle.Right,
+                Width = 260,
+                TextAlign = ContentAlignment.MiddleRight,
+                Padding = new Padding(0, 0, 16, 0),
+                ForeColor = UiTheme.Muted,
                 Text = DateTime.Now.ToString("dddd, dd/MM/yyyy", UiTheme.Vietnamese)
             };
             header.Controls.Add(lblTitle);
@@ -189,11 +214,15 @@ namespace MiniSupermarket.WinForms
                     btnCustomer.Visible = true;
                     btnReports.Visible = true;
                     btnUserManage.Visible = true;
+                    btnProductView.Visible = false; // Admin đã có trang Sản phẩm đầy đủ
+                    btnTodayOrders.Visible = false; // Admin xem đơn trong Báo cáo doanh thu
                     break;
 
                 case "CASHIER":
                     btnPOS.Visible = true;
                     btnCustomer.Visible = true;
+                    btnProductView.Visible = true;
+                    btnTodayOrders.Visible = true;
                     btnCategory.Visible = false;
                     btnProduct.Visible = false;
                     btnReports.Visible = false;
@@ -203,6 +232,8 @@ namespace MiniSupermarket.WinForms
                 case "WAREHOUSE":
                     btnPOS.Visible = false;
                     btnCustomer.Visible = false;
+                    btnProductView.Visible = false;
+                    btnTodayOrders.Visible = false;
                     btnReports.Visible = false;
                     btnUserManage.Visible = false;
                     btnCategory.Visible = true;
@@ -259,6 +290,18 @@ namespace MiniSupermarket.WinForms
         {
             if (!HasRole("Admin", "Cashier")) { Deny(); return; }
             OpenChildForm(PosForm(), "Quầy thu ngân", btnPOS);
+        }
+
+        private void btnProductView_Click(object? sender, EventArgs e)
+        {
+            if (!HasRole("Cashier")) { Deny(); return; }
+            OpenChildForm(new FormProductList(), "Danh sách sản phẩm", btnProductView);
+        }
+
+        private void btnTodayOrders_Click(object? sender, EventArgs e)
+        {
+            if (!HasRole("Cashier")) { Deny(); return; }
+            OpenChildForm(new FormTodayOrders(), "Đơn bán trong ngày", btnTodayOrders);
         }
 
         private void btnCategory_Click(object? sender, EventArgs e)

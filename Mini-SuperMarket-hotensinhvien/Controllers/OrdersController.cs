@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
+using System.Security.Claims;
 
 namespace MiniSupermarket.API.Controllers
 {
@@ -17,6 +18,13 @@ namespace MiniSupermarket.API.Controllers
         {
             _context = context;
         }
+
+        // Lấy tên đăng nhập từ JWT (token lưu ClaimTypes.Name; tùy cấu hình có thể hiện là "unique_name" hoặc "name")
+        private string? CurrentUsername() =>
+            User.Identity?.Name
+            ?? User.FindFirst(ClaimTypes.Name)?.Value
+            ?? User.FindFirst("unique_name")?.Value
+            ?? User.FindFirst("name")?.Value;
 
         // 1. READ: Lấy danh sách hóa đơn, kèm tên khách hàng (GET /api/orders)
         // Chỉ Admin xem được toàn bộ báo cáo doanh thu
@@ -44,8 +52,53 @@ namespace MiniSupermarket.API.Controllers
             return Ok(list);
         }
 
+        // 1b. READ: Đơn hàng bán TRONG NGÀY HÔM NAY, kèm luôn chi tiết từng đơn (GET /api/orders/today)
+        // Cashier chỉ thấy đơn do chính mình lập; Admin thấy toàn bộ đơn trong ngày
+        [HttpGet("today")]
+        [Authorize(Roles = "Admin,Cashier")]
+        public async Task<IActionResult> GetToday()
+        {
+            var start = DateTime.Today;
+            var end = start.AddDays(1);
+
+            var query = _context.Orders
+                .AsNoTracking()
+                .Where(o => o.CreatedDate >= start && o.CreatedDate < end);
+
+            if (!User.IsInRole("Admin"))
+            {
+                string? me = CurrentUsername();
+                query = query.Where(o => o.CashierUsername == me);
+            }
+
+            var list = await query
+                .OrderByDescending(o => o.CreatedDate)
+                .Select(o => new
+                {
+                    o.OrderId,
+                    o.OrderCode,
+                    o.CreatedDate,
+                    CustomerName = o.Customer != null ? o.Customer.CustomerName : "Khách vãng lai",
+                    o.CashierUsername,
+                    o.TotalItems,
+                    o.FinalAmount,
+                    o.RewardPoints,
+                    Items = o.OrderDetails.Select(d => new
+                    {
+                        d.ProductId,
+                        ProductName = d.Product != null ? d.Product.ProductName : "",
+                        d.Quantity,
+                        d.UnitPrice,
+                        d.LineTotal
+                    })
+                })
+                .ToListAsync();
+
+            return Ok(list);
+        }
+
         // 2. READ: Xem chi tiết 1 hóa đơn, kèm danh sách sản phẩm (GET /api/orders/{id})
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
             var order = await _context.Orders
@@ -58,6 +111,12 @@ namespace MiniSupermarket.API.Controllers
             if (order == null)
             {
                 return NotFound(new { message = "Không tìm thấy hóa đơn!" });
+            }
+
+            // Thu ngân chỉ được xem đơn do chính mình lập (Admin xem tất cả)
+            if (User.IsInRole("Cashier") && order.CashierUsername != CurrentUsername())
+            {
+                return Forbid();
             }
 
             var result = new

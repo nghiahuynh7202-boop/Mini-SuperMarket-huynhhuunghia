@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace MiniSupermarket.WinForms
@@ -23,7 +24,7 @@ namespace MiniSupermarket.WinForms
             BackColor = UiTheme.Page;
             Font = UiTheme.Font(9F);
 
-            // ---- Cột trái: tên siêu thị và ảnh ----
+            // ---- Cột trái: tên siêu thị và ảnh (x: 0 -> 320) ----
             var brand = new Panel { Bounds = new Rectangle(0, 0, 320, 460), BackColor = Color.White };
             brand.Controls.Add(new Label
             {
@@ -48,15 +49,33 @@ namespace MiniSupermarket.WinForms
                 Image = LoadEmbeddedImage("login1234.jpg")
             });
 
-            // ---- Cột phải: ô đăng nhập ----
-            var title = new Label { Text = "Đăng nhập", Font = UiTheme.Font(17F, FontStyle.Bold), ForeColor = UiTheme.Ink, Bounds = new Rectangle(376, 62, 348, 40) };
-            var lblUser = new Label { Text = "Tài khoản", Font = UiTheme.Font(9.5F, FontStyle.Bold), Bounds = new Rectangle(376, 122, 348, 20) };
+            // ---- Cột phải: ô đăng nhập (x: 376 -> 724, form rộng 780) ----
+            var title = new Label
+            {
+                Text = "Đăng nhập",
+                Font = UiTheme.Font(17F, FontStyle.Bold),
+                ForeColor = UiTheme.Ink,
+                Bounds = new Rectangle(376, 62, 348, 40)
+            };
+
+            var lblUser = new Label
+            {
+                Text = "Tài khoản",
+                Font = UiTheme.Font(9.5F, FontStyle.Bold),
+                Bounds = new Rectangle(376, 122, 348, 20)
+            };
             var userBox = UiTheme.Box(txtUser, 11F);
             userBox.Bounds = new Rectangle(376, 144, 348, 42);
 
-            var lblPass = new Label { Text = "Mật khẩu", Font = UiTheme.Font(9.5F, FontStyle.Bold), Bounds = new Rectangle(376, 200, 348, 20) };
+            var lblPass = new Label
+            {
+                Text = "Mật khẩu",
+                Font = UiTheme.Font(9.5F, FontStyle.Bold),
+                Bounds = new Rectangle(376, 200, 348, 20)
+            };
             var passBox = UiTheme.Box(txtPass, 11F);
             passBox.Bounds = new Rectangle(376, 222, 280, 42);
+
             btnShowPass.Bounds = new Rectangle(662, 222, 62, 42);
             btnShowPass.Click += (s, e) =>
             {
@@ -72,9 +91,19 @@ namespace MiniSupermarket.WinForms
             btnLogin.Click += btnLogin_Click;
             AcceptButton = btnLogin;
 
-            var hint = new Label { Text = "Nhấn Enter để đăng nhập", ForeColor = UiTheme.Muted, TextAlign = ContentAlignment.MiddleCenter, Bounds = new Rectangle(376, 378, 348, 22) };
+            var hint = new Label
+            {
+                Text = "Nhấn Enter để đăng nhập",
+                ForeColor = UiTheme.Muted,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Bounds = new Rectangle(376, 378, 348, 22)
+            };
 
-            Controls.AddRange(new Control[] { brand, title, lblUser, userBox, lblPass, passBox, btnShowPass, lblMessage, btnLogin, hint });
+            Controls.AddRange(new Control[]
+            {
+                brand, title, lblUser, userBox, lblPass, passBox, btnShowPass, lblMessage, btnLogin, hint
+            });
+
             txtUser.TabIndex = 0;
             ActiveControl = userBox;
             Shown += (s, e) => txtUser.Focus();
@@ -110,7 +139,7 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                // Gọi API đăng nhập (lưu Token và Role vào SessionManager bên trong hàm này)
+                // Gọi API đăng nhập (lưu Token, Role, Username vào SessionManager bên trong hàm này)
                 success = await ApiClientService.LoginAsync(username, password);
 
                 if (!success)
@@ -133,11 +162,11 @@ namespace MiniSupermarket.WinForms
 
             if (success)
             {
-                // Mở FormMainShell (khung Sidebar)
+                // Mở FormMainShell (khung Sidebar), đóng form đăng nhập khi Shell đóng
                 this.Hide();
                 FormMainShell shell = new FormMainShell();
                 shell.ShowDialog();
-                this.Close(); // Đóng hẳn ứng dụng khi Shell đóng (đăng xuất thoát luôn hoặc được Shell tự mở lại FormLogin)
+                this.Close();
             }
         }
     }
