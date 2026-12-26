@@ -82,13 +82,13 @@ Mã HTTP dùng: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauth
 
 Chạy `Update-Database` để tạo khách vãng lai và 3 stored procedure (không cần chạy script tay trên SSMS).
 
-Bài console Tiết 1 và Tiết 4 nằm ở `BaiTapBuoi5Console/` (không thêm vào `.sln`):
+Bài console Tiết 1 và Tiết 4 nằm ở `Lab05_Tiet1_AdoNet/` (không thêm vào `.sln`):
 
 ```bash
-dotnet run --project BaiTapBuoi5Console
+dotnet run --project Lab05_Tiet1_AdoNet
 ```
 
-Chuỗi kết nối mặc định giống `appsettings.json` của API; đổi trong `CauHinh.cs` hoặc đặt biến môi trường `MINIMART_CONNECTION`.
+Chuỗi kết nối mặc định giống `appsettings.json` của API; đổi trong `Lab05_Tiet1_AdoNet/Program.cs` hoặc đặt biến môi trường `MINIMART_CONNECTION`.
 
 ---
 

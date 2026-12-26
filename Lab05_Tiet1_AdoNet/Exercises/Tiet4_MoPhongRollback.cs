@@ -2,17 +2,18 @@
 // Mã sinh viên: 2124110154
 // Ngày tạo: 24/12/2026
 // Tiết 4: Kiểm chứng cơ chế Rollback của SqlTransaction
+using System;
 using Microsoft.Data.SqlClient;
 
-namespace ThucHanhTransaction_Tiet4
+namespace Lab05_Tiet1_AdoNet.Exercises
 {
-    internal static class MoPhongRollback
+    public static class Tiet4_MoPhongRollback
     {
-        public static void Run()
+        public static void Run(string connString)
         {
             Console.WriteLine("=== THỬ NGHIỆM ĐIỀU KHIỂN SQLTRANSACTION ===");
 
-            using (SqlConnection connection = new SqlConnection(CauHinh.ConnectionString))
+            using (SqlConnection connection = new SqlConnection(connString))
             {
                 connection.Open();
                 SqlTransaction transaction = connection.BeginTransaction();
